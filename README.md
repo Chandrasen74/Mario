@@ -3,7 +3,15 @@
 **Live demo:** https://chandrasen74.github.io/Mario/  
 **Repository:** https://github.com/Chandrasen74/Mario
 
+![Demo GIF of Mario](demo.gif)
+
+<details>
+<summary>Static screenshot</summary>
+
 ![Screenshot of Mario](screenshot.png)
+
+
+</details>
 
 ## Overview
 `Mario` is a HTML/CSS/JavaScript project.
