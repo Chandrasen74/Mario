@@ -81,7 +81,7 @@ function AudioPlayr(settings) {
     sound.volume = !muted;
     
     // This plays the sound.
-    sound.play();
+    safePlay(sound);
     
     // If this was the first time the sound was added, let it know how to stop
     if(!(sound.used++))
@@ -195,7 +195,7 @@ function AudioPlayr(settings) {
   this.pause = function() { for(var i in sounds) if(sounds[i]) soundPause(sounds[i]); }
   this.resume = function() { for(var i in sounds) if(sounds[i]) soundPlay(sounds[i]); }
   this.pauseTheme = function() { if(theme) theme.pause(); }
-  this.resumeTheme = function() { if(theme) theme.play(); }
+  this.resumeTheme = function() { if(theme) safePlay(theme); }
   this.clear = function() {
     this.pause();
     sounds = {};
@@ -218,8 +218,15 @@ function AudioPlayr(settings) {
   }
   
   // Quick play, pause
-  function soundPlay(sound) { sound.play(); }
+  function soundPlay(sound) { safePlay(sound); }
   function soundPause(sound) { sound.pause(); }
+
+  // Browsers reject autoplay attempts until the user interacts with the page.
+  function safePlay(sound) {
+    var playback = sound.play();
+    if(playback && typeof playback.catch === "function")
+      playback.catch(function() {});
+  }
   
   // Carefully stops a sound
   function soundStop(sound) {
@@ -270,7 +277,7 @@ function AudioPlayr(settings) {
     }
     
     // This preloads the sound.
-    sound.play();
+    safePlay(sound);
     
     return sound;
   }
